@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --zlib-primary: #49AFCD;
+  --zlib-secondary: #3A9BB9;
+  --zlib-light: #E8F7FA;
+  --zlib-dark: #2D8AA8;
+  --zlib-accent: #FF9500;
+  --zlib-bg: #F5FAFB;
+  --zlib-text: #333333;
+  --zlib-muted: #888888;
+}
+
+body {
+  background-color: var(--zlib-bg);
+  color: var(--zlib-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* 书籍封面渐变背景 - 模拟 zlib 风格 */
+.book-cover-gradient-1 { background: linear-gradient(135deg, #87CEEB 0%, #B0E0E6 100%); }
+.book-cover-gradient-2 { background: linear-gradient(135deg, #98D8C8 0%, #7FCDCD 100%); }
+.book-cover-gradient-3 { background: linear-gradient(135deg, #DDA0DD 0%, #E6E6FA 100%); }
+.book-cover-gradient-4 { background: linear-gradient(135deg, #F0E68C 0%, #FAFAD2 100%); }
+.book-cover-gradient-5 { background: linear-gradient(135deg, #FFA07A 0%, #FFB6C1 100%); }
+.book-cover-gradient-6 { background: linear-gradient(135deg, #90EE90 0%, #98FB98 100%); }
+
+/* 可交互元素高亮 - 开发模式 */
+[data-action-id] {
+  position: relative;
+}
+
+.dev-mode [data-action-id]::after {
+  content: attr(data-action-id);
+  position: absolute;
+  top: -20px;
+  left: 0;
+  background: rgba(255, 0, 0, 0.8);
+  color: white;
+  font-size: 10px;
+  padding: 2px 4px;
+  border-radius: 2px;
+  white-space: nowrap;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.dev-mode [data-action-id] {
+  outline: 2px dashed rgba(255, 0, 0, 0.5) !important;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--zlib-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--zlib-secondary);
+}
+
